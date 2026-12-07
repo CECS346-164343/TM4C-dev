@@ -1,44 +1,42 @@
 #include "uart.h"
+#include "led.h"
+#include "uart_fsm.h"
 #include "system_TM4C123.h"
 #include "systick.h"
+#ifdef MCU_UART_TEST
+#include "mcu_uart_test.h"
+#endif
 
-#define clock  		16000000u  // this doesnt work 
-#define baudRate 	115200u
-
-static void UART_Test(void)
-{
-	uint8_t received;
-
-	sendString("UART test: type a char to display\r\n");
-
-	while(1)
-	{
-		if (tryReceiveByte(&received))
-		{
-			if (received == '\r')
-			{
-					sendString("\r\n");
-			}
-			else if (received != '\n')
-			{
-					sendByte(received);
-			}
-		}			
-	}
-}
+#define baudRate 115200u
 
 int main(void)
 {
-//	const uint8_t message[] = { 'H', 'i', '\r', '\n' };
 	SystemCoreClockUpdate();
-	UART_Init(SystemCoreClock, 115200u);
-	
-  sendString("hello world\r\n");
-//	
-//	sendBuffer(message, sizeof(message));
-//	while(1)
-//	{
-//		sendString("hello world\r\n");
-//	}
-	UART_Test();
+	LED_Init();
+#ifdef MCU_UART_TEST
+	if (!UART0_Init(SystemCoreClock, baudRate))
+	{
+		LED_SetColor(LED_RED);
+		while (1) {}
+	}
+	MCU_UART_Test_Run();
+#else
+	if (!UART0_Init(SystemCoreClock, baudRate) ||
+		!UART_Init(SystemCoreClock, baudRate))
+	{
+		LED_SetColor(LED_RED);
+		while (1) {}
+	}
+
+	if (!UART_FSM_Init(SystemCoreClock))
+	{
+		LED_SetColor(LED_RED);
+		while (1) {}
+	}
+
+	while (1)
+	{
+		UART_FSM_Run();
+	}
+#endif
 }

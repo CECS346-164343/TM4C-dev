@@ -395,6 +395,26 @@
               <FilePath>.\uart.c</FilePath>
             </File>
             <File>
+              <FileName>uart_fsm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\uart_fsm.c</FilePath>
+            </File>
+            <File>
+              <FileName>uart_fsm.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\uart_fsm.h</FilePath>
+            </File>
+            <File>
+              <FileName>mcu_uart_test.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\mcu_uart_test.c</FilePath>
+            </File>
+            <File>
+              <FileName>mcu_uart_test.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\mcu_uart_test.h</FilePath>
+            </File>
+            <File>
               <FileName>uart.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\uart.h</FilePath>
@@ -413,6 +433,16 @@
               <FileName>systick.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\systick.c</FilePath>
+            </File>
+            <File>
+              <FileName>led.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\led.c</FilePath>
+            </File>
+            <File>
+              <FileName>led.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\led.h</FilePath>
             </File>
           </Files>
         </Group>
