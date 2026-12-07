@@ -1,5 +1,6 @@
 #include "uart.h"
 #include "system_TM4C123.h"
+#include "systick.h"
 
 #define clock  		16000000u  // this doesnt work 
 #define baudRate 	115200u
@@ -28,9 +29,16 @@ static void UART_Test(void)
 
 int main(void)
 {
+	const uint8_t message[] = { 'H', 'i', '\r', '\n' };
+	systick_init();
 	SystemCoreClockUpdate();
 	UART_Init(SystemCoreClock, 115200u);
 //	UART_Init(clock, baudRate);
   sendString("hello world\r\n");
-	UART_Test();
+	sendBuffer(message, sizeof(message));
+	while(1)
+	{
+		sendString("hello world\r\n");
+	}
+//	UART_Test();
 }

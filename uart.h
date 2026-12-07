@@ -3,6 +3,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include "systick.h"
 
 #define UART0_RX  0x01u  // PA0
 #define UART0_TX  0x02u  // PA1
