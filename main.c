@@ -29,16 +29,16 @@ static void UART_Test(void)
 
 int main(void)
 {
-	const uint8_t message[] = { 'H', 'i', '\r', '\n' };
-	systick_init();
+//	const uint8_t message[] = { 'H', 'i', '\r', '\n' };
 	SystemCoreClockUpdate();
 	UART_Init(SystemCoreClock, 115200u);
-//	UART_Init(clock, baudRate);
+	
   sendString("hello world\r\n");
-	sendBuffer(message, sizeof(message));
-	while(1)
-	{
-		sendString("hello world\r\n");
-	}
-//	UART_Test();
+//	
+//	sendBuffer(message, sizeof(message));
+//	while(1)
+//	{
+//		sendString("hello world\r\n");
+//	}
+	UART_Test();
 }
